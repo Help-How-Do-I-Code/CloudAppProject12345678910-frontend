@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeskFlow | IT Service Desk</title>
+
+    <!-- Bootstrap supplies reusable styles and icons; style.css adds our custom look. -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+    <div class="login-card">
+        <div class="brand-logo mb-4">
+            <i class="bi bi-headset"></i>
+            <span>DeskFlow</span>
+        </div>
+
+        <h3>Welcome back</h3>
+        <p class="text-muted mb-4">Sign in to your service desk account.</p>
+
+        <form id="loginForm">
+            <label class="form-label">Email address</label>
+            <input type="email" id="loginEmail" class="form-control mb-3"
+                   placeholder="you@company.com" required>
+
+            <label class="form-label">Password</label>
+            <input type="password" id="loginPassword" class="form-control mb-3"
+                   placeholder="Enter your password" required>
+
+            <div id="loginError" class="alert alert-danger d-none"></div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Sign in <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+            New employee?
+            <a href="#" id="showRegister">Create an account</a>
+        </p>
+    </div>
+</div>
+
+<!-- REGISTRATION SCREEN -->
+<div id="registerScreen" class="login-screen d-none">
+    <div class="login-card">
+        <div class="brand-logo mb-4">
+            <i class="bi bi-headset"></i>
+            <span>DeskFlow</span>
+        </div>
+
+        <h3>Create your account</h3>
+        <p class="text-muted mb-4">Register to access IT support.</p>
+
+        <form id="registerForm">
+            <label class="form-label">Full name</label>
+            <input type="text" id="registerName" class="form-control mb-3" required>
+
+            <label class="form-label">Email address</label>
+            <input type="email" id="registerEmail" class="form-control mb-3" required>
+
+            <label class="form-label">Password</label>
+            <input type="password" id="registerPassword" class="form-control mb-3"
+                   minlength="8" required>
+
+            <div id="registerError" class="alert alert-danger d-none"></div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Create account
+            </button>
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+            Already registered?
+            <a href="#" id="showLogin">Sign in</a>
+        </p>
+    </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<!-- The app layout stays hidden until a user has logged in. -->
+<div id="appScreen" class="app-layout d-none">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <i class="bi bi-headset"></i>
+            <span>DeskFlow</span>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <a href="#" class="nav-link active" data-page="dashboardPage">
+            <i class="bi bi-grid"></i> Dashboard
+        </a>
+
+        <a href="#" class="nav-link" data-page="ticketsPage">
+            <i class="bi bi-ticket-detailed"></i> Tickets
+        </a>
+
+        <a href="#" class="nav-link" data-page="newTicketPage" id="newTicketNav">
+            <i class="bi bi-plus-circle"></i> Create ticket
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="user-sidebar">
+                <div class="avatar" id="userAvatar">U</div>
+                <div class="user-info">
+                    <strong id="sidebarName">User</strong>
+                    <small id="sidebarRole">Employee</small>
+                </div>
+                <button class="btn btn-sm text-white ms-auto" id="logoutBtn"
+                        title="Sign out">
+                    <i class="bi bi-box-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h5 class="mb-0" id="pageTitle">Dashboard</h5>
+                <small class="text-muted">Internal IT Service Desk</small>
+            </div>
+            <div class="topbar-user">
+                <span id="welcomeName">Welcome</span>
+                <div class="avatar avatar-small" id="topAvatar">U</div>
+            </div>
+        </header>
+
+        <div class="page-content">
+
+            <!-- DASHBOARD -->
+            <section id="dashboardPage" class="content-page">
+                <div class="mb-4">
+                    <h3>Good to see you, <span id="welcomeFirstName">there</span>!</h3>
+                    <p class="text-muted">Here's an overview of your support tickets.</p>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-xl">
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="bi bi-ticket"></i></div>
+                            <p>Total tickets</p>
+                            <h3 id="statTotal">0</h3>
+                        </div>
+                    </div>
+                    <div class="col-6 col-xl">
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="bi bi-clock"></i></div>
+                            <p>Open</p>
+                            <h3 id="statOpen">0</h3>
+                        </div>
+                    </div>
+                    <div class="col-6 col-xl">
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="bi bi-arrow-repeat"></i></div>
+                            <p>In progress</p>
+                            <h3 id="statProgress">0</h3>
+                        </div>
+                    </div>
+                    <div class="col-6 col-xl">
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="bi bi-check-circle"></i></div>
+                            <p>Resolved</p>
+                            <h3 id="statResolved">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h5 class="mb-1">Recent tickets</h5>
+                            <small class="text-muted">Your latest support requests</small>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm"
+                                onclick="showPage('ticketsPage')">
+                            View all
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Reference</th>
+                                    <th>Subject</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTickets">
+                                <tr><td colspan="4" class="text-center text-muted">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TICKETS -->
+            <section id="ticketsPage" class="content-page d-none">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                    <div>
+                        <h3>Tickets</h3>
+                        <p class="text-muted mb-0">Manage and track support requests.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="showPage('newTicketPage')">
+                        <i class="bi bi-plus-lg"></i> New ticket
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <input type="text" id="ticketSearch" class="form-control"
+                                   placeholder="Search tickets...">
+                        </div>
+                        <div class="col-md-3">
+                            <select id="statusFilter" class="form-select">
+                                <option value="">All statuses</option>
+                                <option>Open</option>
+                                <option>In Progress</option>
+                                <option>Resolved</option>
+                                <option>Closed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Reference</th>
+                                    <th>Subject</th>
+                                    <th>Category</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ticketTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CREATE TICKET -->
+            <section id="newTicketPage" class="content-page d-none">
+                <div class="mb-4">
+                    <h3>Create a support ticket</h3>
+                    <p class="text-muted">Describe your issue and our IT team will assist you.</p>
+                </div>
+
+                <div class="content-card form-card">
+                    <form id="ticketForm">
+                        <label class="form-label">Ticket title</label>
+                        <input type="text" id="ticketTitle" class="form-control mb-3"
+                               placeholder="e.g. Laptop won't start" maxlength="150" required>
+
+                        <label class="form-label">Category</label>
+                        <select id="ticketCategory" class="form-select mb-3" required>
+                            <option value="">Select a category</option>
+                            <option>Hardware</option>
+                            <option>Software</option>
+                            <option>Network</option>
+                            <option>Account Access</option>
+                            <option>Other</option>
+                        </select>
+
+                        <label class="form-label">Priority</label>
+                        <select id="ticketPriority" class="form-select mb-3">
+                            <option>Low</option>
+                            <option selected>Medium</option>
+                            <option>High</option>
+                            <option>Critical</option>
+                        </select>
+
+                        <label class="form-label">Description</label>
+                        <textarea id="ticketDescription" class="form-control mb-3"
+                                  rows="5" placeholder="Explain the issue in detail..."
+                                  required></textarea>
+
+                        <div id="ticketError" class="alert alert-danger d-none"></div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Submit ticket <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+                        <button type="button" class="btn btn-light ms-2"
+                                onclick="showPage('dashboardPage')">
+                            Cancel
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- TICKET DETAILS -->
+            <section id="ticketDetailsPage" class="content-page d-none">
+                <button class="btn btn-light mb-3" onclick="showPage('ticketsPage')">
+                    <i class="bi bi-arrow-left"></i> Back to tickets
+                </button>
+                <div id="ticketDetails"></div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- This small pop-up is used for success and error notifications. -->
+<div id="toast" class="toast-message"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

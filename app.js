@@ -1,5 +1,5 @@
 
-const API_URL = "http://54.158.21.63:5000/api";
+const API_URL = "http://3.87.138.223:5000/api";
 
 // Remember the login details in the browser so a refresh keeps the user signed in.
 let token = localStorage.getItem("deskflow_token");
